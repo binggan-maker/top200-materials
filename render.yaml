@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: top200-materials
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: NO_OPEN
+        value: "1"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0

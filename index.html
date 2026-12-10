@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Top200 高消耗短剧素材库，按剧名分类浏览。">
+  <title>高消耗素材库 · Top200</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark">TOP</span>
+      <span>高消耗素材库</span>
+    </a>
+    <p class="topbar-note">消耗区间下限 ≥ 20 万</p>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">TOP 200 · CREATIVE INDEX</p>
+        <h1 id="page-title">值得拆解的高消耗素材，<br>已经按剧名归档。</h1>
+        <p class="hero-copy">点击任意封面即可在站内弹窗直接观看，不离开当前网页。剧名主要从视频封面识别，无法确认的素材集中在“待识别”分组。</p>
+      </div>
+      <div class="summary" aria-label="数据概览">
+        <div class="summary-item"><strong id="materialCount">159</strong><span>条高消耗素材</span></div>
+        <div class="summary-item"><strong id="dramaCount">131</strong><span>个剧名分组</span></div>
+        <div class="summary-item"><strong>250–500万</strong><span>最高消耗区间</span></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="筛选素材">
+      <label class="search-field">
+        <span>搜索</span>
+        <input id="searchInput" type="search" placeholder="搜索剧名、素材文案或账号" autocomplete="off">
+      </label>
+      <label>
+        <span>消耗区间</span>
+        <select id="spendFilter">
+          <option value="all">全部 20w+</option>
+          <option value="250万-500万">250万–500万</option>
+          <option value="100万-250万">100万–250万</option>
+          <option value="75万-100万">75万–100万</option>
+          <option value="50万-75万">50万–75万</option>
+          <option value="25万-50万">25万–50万</option>
+        </select>
+      </label>
+      <label>
+        <span>排序</span>
+        <select id="sortSelect">
+          <option value="spend-desc">消耗从高到低</option>
+          <option value="duration-desc">时长从长到短</option>
+          <option value="duration-asc">时长从短到长</option>
+        </select>
+      </label>
+      <label class="mobile-drama-select">
+        <span>剧名</span>
+        <select id="dramaSelect"></select>
+      </label>
+    </section>
+
+    <div class="catalog-layout">
+      <aside class="drama-panel" aria-label="剧名分类">
+        <div class="panel-heading">
+          <span>剧名分类</span>
+          <span id="sidebarCount">131</span>
+        </div>
+        <nav id="dramaNav" class="drama-nav"></nav>
+      </aside>
+
+      <section class="catalog" aria-labelledby="resultTitle">
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">CURRENT VIEW</p>
+            <h2 id="resultTitle">全部剧目</h2>
+          </div>
+          <p id="resultCount" class="result-count" aria-live="polite"></p>
+        </div>
+        <div id="emptyState" class="empty-state" hidden>
+          <strong>没有找到匹配素材</strong>
+          <span>试试缩短关键词或清除消耗区间筛选。</span>
+        </div>
+        <div id="groups"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="videoDialog" class="video-dialog" aria-labelledby="playerTitle">
+    <button id="closePlayer" class="close-player" type="button" aria-label="关闭播放器">×</button>
+    <div class="player-layout">
+      <div id="playerFrame" class="player-frame" aria-live="polite"></div>
+      <aside class="player-info">
+        <p class="eyebrow">NOW PLAYING</p>
+        <h2 id="playerTitle">素材播放</h2>
+        <p id="playerDescription" class="player-description"></p>
+        <dl class="player-meta">
+          <div><dt>消耗区间</dt><dd id="playerSpend"></dd></div>
+          <div><dt>视频时长</dt><dd id="playerDuration"></dd></div>
+          <div><dt>素材账号</dt><dd id="playerAuthor"></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </dialog>
+
+  <footer>
+    <p>数据范围：Top200 中消耗区间下限不低于 20 万的素材。</p>
+    <a href="#top">返回顶部 ↑</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

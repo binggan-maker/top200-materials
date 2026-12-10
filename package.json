@@ -1,0 +1,16 @@
+{
+  "name": "top200-materials",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Top200 高消耗短剧素材库",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "dependencies": {
+    "playwright": "1.57.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
